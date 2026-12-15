@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tax on the house</title>
+<meta name="description" content="Capital gains tax on selling a South African primary residence, on the 2026/27 SARS tables, after the R3 million exclusion.">
+<style>
+  body { margin: 0; background: #f1f5f9; color: #1e293b; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 32px 16px 64px; }
+  .banner { font-size: .8rem; color: #64748b; margin: 0 0 16px; }
+  .tbi-g { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+  .tbi-g * { box-sizing: border-box; }
+  .head { background: #1e293b; color: #fff; padding: 18px 24px; }
+  .head h1 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+  .head p { margin: 4px 0 0; font-size: .85rem; opacity: .75; }
+  .body { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+  @media (max-width: 680px) {
+    .body { grid-template-columns: 1fr; padding: 16px; }
+    .head, .below { padding-left: 16px; padding-right: 16px; }
+    .wrap { padding: 20px 12px 48px; }
+  }
+  label { display: block; font-size: .82rem; font-weight: 600; color: #374151; margin: 0 0 6px; }
+  .field { margin: 0 0 14px; }
+  input[type="number"], select { width: 100%; max-width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; background: #fff; color: #1e293b; }
+  input:focus, select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+  .pre, .suf { position: relative; }
+  .pre input { padding-left: 28px; }
+  .suf input { padding-right: 36px; }
+  .pre::before, .suf::after { position: absolute; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: .9rem; pointer-events: none; }
+  .pre::before { content: "R"; left: 12px; }
+  .suf::after { content: "%"; right: 12px; }
+  .suf.ha::after { content: "ha"; }
+  .suf.ha input { padding-right: 36px; }
+  .hint { margin: 4px 0 0; font-size: .75rem; color: #64748b; }
+  .below { padding: 0 24px 20px; }
+  .results { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 16px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+  .row:last-child { border-bottom: none; }
+  .row span { color: #64748b; font-size: .82rem; }
+  .row b { font-size: .95rem; color: #1e293b; text-align: right; white-space: normal; overflow-wrap: anywhere; }
+  .row.hero { background: #eff6ff; border-radius: 8px; padding: 14px 12px; margin: 6px 0; border-bottom: none; }
+  .row.hero b { color: #2563eb; font-size: 1.35rem; }
+  .row.punch { background: #ecfdf5; border-radius: 8px; padding: 12px; margin: 6px 0; border-bottom: none; }
+  .row.punch span, .row.punch b { color: #047857; }
+  .row.punch span { font-weight: 600; }
+  .row.warn { background: #fef2f2; border-radius: 8px; padding: 12px; margin: 6px 0; border-bottom: none; }
+  .row.warn span, .row.warn b { color: #b91c1c; }
+  .row.warn span { font-weight: 600; }
+  .sect { margin: 14px 0 2px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #94a3b8; }
+  .note, .fine { font-size: .78rem; color: #64748b; margin: 12px 0 0; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; font-size: .85rem; font-weight: 600; color: #334155; }
+  table { width: 100%; border-collapse: collapse; font-size: .82rem; margin-top: 8px; }
+  th, td { text-align: right; padding: 6px 4px; border-bottom: 1px solid #e2e8f0; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: #64748b; font-weight: 600; }
+  .err { color: #b91c1c; font-weight: 600; padding: 12px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="banner">For a South African resident selling the home they live in. Not advice. SARS and a practitioner settle the return.</p>
+<div class="tbi-g">
+  <div class="head">
+    <h1>The tax on the house</h1>
+    <p>Capital gains tax after the R3 million primary-residence exclusion. 2026/27.</p>
+  </div>
+  <form class="body" id="f" autocomplete="off">
+    <div>
+      <div class="field"><label for="proceeds">What you clear on the sale</label><div class="pre"><input id="proceeds" type="number" min="0" step="1000" value="5500000" inputmode="decimal"></div><p class="hint">The price after the agent’s commission and the other costs of selling.</p></div>
+      <div class="field"><label for="base">Base cost</label><div class="pre"><input id="base" type="number" min="0" step="1000" value="1500000" inputmode="decimal"></div><p class="hint">What you paid, plus transfer costs and improvements. Not repairs. Owned it before 1 October 2001? Type the base cost SARS would allow. This page does not work that out.</p></div>
+      <div class="field"><label for="share">Your share of the house</label><div class="suf"><input id="share" type="number" min="0" max="100" step="1" value="100" inputmode="decimal"></div><p class="hint">The R3 million is for the residence, then split by the interest. A joint owner on half types 50.</p></div>
+      <div class="field"><label for="yearsOwned">Years you have owned it</label><input id="yearsOwned" type="number" min="0" step="0.1" value="12" inputmode="decimal"><p class="hint">From the date it was registered to the date you sell.</p></div>
+      <div class="field"><label for="yearsResident">Years it was your main home</label><input id="yearsResident" type="number" min="0" step="0.1" value="12" inputmode="decimal"><p class="hint">Years you ordinarily lived in it. Years you let it do not count. The exclusion is not scaled down. The let years’ share of the gain stays taxable.</p></div>
+      <div class="field"><label for="trade">Floor used for a trade</label><div class="suf"><input id="trade" type="number" min="0" max="100" step="1" value="0" inputmode="decimal"></div><p class="hint">A home office, by floor area. Half or more and it is not mainly a home, so the exclusion falls away.</p></div>
+    </div>
+    <div>
+      <div class="field"><label for="hectares">Size of the erf</label><div class="suf ha"><input id="hectares" type="number" min="0" step="0.1" value="" inputmode="decimal" placeholder="2 or under"></div><p class="hint">Leave blank for a normal plot or a sectional title. Over two hectares, only two qualify. The split here is by area, which is rough if the house is worth more per hectare than the rest.</p></div>
+      <div class="field"><label for="income">Other taxable income this year</label><div class="pre"><input id="income" type="number" min="0" step="1000" value="400000" inputmode="decimal"></div><p class="hint">Salary and the rest, before this gain. It sets which brackets the included slice lands in.</p></div>
+      <div class="field"><label for="other">Other capital gains this year</label><div class="pre"><input id="other" type="number" step="1000" value="0" inputmode="decimal"></div><p class="hint">They share the R50 000 annual exclusion with the house. A loss is negative. It does not reduce your salary.</p></div>
+      <div class="field"><label for="age">Age</label><select id="age"><option value="0" selected>Under 65</option><option value="1">65 to 74</option><option value="2">75 or older</option></select><p class="hint">The extra rebates. They only change this if the gain is what pushes you into tax.</p></div>
+      <div class="field"><label for="members">People on your medical aid</label><input id="members" type="number" min="0" max="12" step="1" value="0" inputmode="numeric"><p class="hint">You count as one. R364 a month for you, R364 for the first dependant, R246 each after that. Zero if you are not on a scheme.</p></div>
+    </div>
+  </form>
+  <div class="below">
+    <div class="results" id="out" aria-live="polite"></div>
+    <p class="note">The exclusion is R3 million of the gain, not of the selling price. A house that sells for R3 million can still be taxable if you bought it for much less. It is also not R3 million each for a couple. One residence, one exclusion, split by the share.</p>
+    <p class="note">A non-resident does not get this exclusion. Periods you were away from the house belong in the years it was not your main home. An estate uses a different exclusion in the year of death, and this page does not price that.</p>
+    <p class="fine">2026/27, 1 March 2026 to 28 February 2027. Primary-residence exclusion R3 000 000, up from R2 000 000, and the annual exclusion R50 000, as SARS publishes them. Inclusion 40%. Income tax from 18% to R245 100 up to 45% above R1 878 600. Rebates R17 820, plus R9 765 from 65 and R3 249 from 75. The exclusion is set against the untainted portion only and is not itself scaled. Educational estimate only.</p>
+  </div>
+</div>
+</div>
+<script src="calc.js"></script>
+<script>
+(function () {
+  "use strict";
+  var ids = ["proceeds", "base", "share", "yearsOwned", "yearsResident", "trade", "hectares", "income", "other", "age", "members"];
+
+  function esc(s) {
+    return String(s).replace(/[&<>]/g, function (c) {
+      if (c === "&") return "&amp;";
+      if (c === "<") return "&lt;";
+      return "&gt;";
+    });
+  }
+  function money(n) {
+    var neg = n < -0.5;
+    var r = Math.round(Math.abs(n));
+    return (neg ? "\u2212R" : "R") + String(r).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+  }
+  function pct(n) {
+    var x = Math.round(n * 1000) / 10;
+    return String(x).replace(/\.0$/, "") + "%";
+  }
+  function row(label, value, cls) {
+    return '<div class="row' + (cls ? " " + cls : "") + '"><span>' + label + '</span><b>' + value + '</b></div>';
+  }
+  function sect(t) { return '<div class="sect">' + esc(t) + '</div>'; }
+
+  function read() {
+    var o = {};
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      o[id] = el.value === "" ? "" : el.value;
+    });
+    return o;
+  }
+
+  function render() {
+    var r = HomeCgt.compute(read());
+    var out = document.getElementById("out");
+    if (r.error) {
+      out.innerHTML = '<p class="err">' + esc(r.error) + '</p>';
+      return;
+    }
+    var html = "";
+    if (r.disqualified) {
+      html += row("Not mainly a home", "Half or more of the floor is a trade, so the exclusion does not apply.", "warn");
+    } else if (r.yourGain > 0 && r.extra < 0.5 && r.disregarded + 0.5 >= r.qualGain && r.qualGain > 0) {
+      html += row("Inside the exclusion", "No capital gains tax on this house. " + money(r.disregarded) + " of the gain is disregarded.", "punch");
+    } else if (r.yourGain < -0.5 && r.assessed < 0.5) {
+      html += row("A loss, disregarded", "Nothing to pay, and no loss to carry forward. The exclusion swallows it.", "punch");
+    }
+    if (r.savedByIncrease > 1) {
+      html += row("What the 2026 increase saves", "Under the old R2\u00a0million exclusion the tax would be " + money(r.extraOld) + ". The move to R3\u00a0million saves " + money(r.savedByIncrease) + ".", "punch");
+    }
+    html += sect("The gain");
+    html += row("Gain on the whole house", money(r.wholeGain));
+    html += row("Your gain", money(r.yourGain));
+    if (!r.disqualified && r.qualFrac < 0.999) {
+      html += row("Share that can use the exclusion", pct(r.qualFrac) + " \u00b7 " + money(r.qualGain));
+      html += row("Share that cannot", money(r.nonQual));
+    }
+    html += row("Disregarded", money(r.disregarded));
+    html += row("Left after the exclusion", money(r.after));
+    html += sect("The tax");
+    html += row("Annual exclusion used", money(r.annualUsed) + " of R50\u00a0000");
+    html += row("Included in taxable income", money(r.included) + " at 40%");
+    html += row("Tax without this house", money(r.taxWithoutHouse));
+    html += row("Tax with this house", money(r.taxWith));
+    html += row("Tax on this sale", money(r.extra), "hero");
+    if (r.assessed > 0.5) {
+      html += row("Capital loss to carry forward", money(r.assessed));
+    }
+    if (r.yourGain > 0 && r.extra > 0.5) {
+      html += row("Effective rate on your gain", pct(r.extra / r.yourGain));
+    }
+    if (r.bands.length) {
+      var bandTax = r.bands.reduce(function (s, b) { return s + b.tax; }, 0);
+      html += '<details><summary>Where the included slice is taxed</summary><table><thead><tr><th>Bracket</th><th>Slice</th><th>Tax</th></tr></thead><tbody>';
+      r.bands.forEach(function (b) {
+        html += "<tr><td>" + b.rate + "%</td><td>" + money(b.slice) + "</td><td>" + money(b.tax) + "</td></tr>";
+      });
+      html += "</tbody></table>";
+      if (Math.abs(bandTax - r.extra) > 1) {
+        html += '<p class="note">The brackets on their own come to ' + money(bandTax) + '. Rebates or a medical credit absorb the difference, so the tax above is the one that matters.</p>';
+      }
+      html += "</details>";
+    }
+    out.innerHTML = html;
+  }
+
+  document.getElementById("f").addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>
